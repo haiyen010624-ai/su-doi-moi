@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Sự Đổi Mới</title>
+<style>
+body {
+  font-family: Arial;
+  background: #f7f3e9;
+  text-align: center;
+  padding: 40px;
+}
+h1 { color: #6b4e16; }
+button {
+  padding: 12px 24px;
+  font-size: 18px;
+  margin-top: 20px;
+}
+.box { margin-top: 25px; font-size: 22px; }
+.highlight { color: #b02a37; font-weight: bold; font-size: 26px; }
+</style>
+</head>
+
+<body>
+
+<h1>🌱 SỰ ĐỔI MỚI 🌱</h1>
+<p>Hãy bốc thăm để nhận điều Cha muốn nhắc nhở hôm nay</p>
+
+<button onclick="draw()">🎁 Bốc thăm</button>
+
+<div id="step1" class="box"></div>
+<div id="step2" class="box"></div>
+<div id="step3" class="box"></div>
+
+<script>
+const keywords = ["Tấm Lòng", "Hành Động", "Suy Nghĩ"];
+
+function draw() {
+  step1.innerHTML = "";
+  step2.innerHTML = "";
+  step3.innerHTML = "";
+
+  let pick = keywords[Math.floor(Math.random() * keywords.length)];
+  step1.innerHTML = "🔑 Keyword hôm nay: <span class='highlight'>" + pick + "</span>";
+
+  if (pick === "Hành Động") {
+    step2.innerHTML = `
+      👉 Từ khóa: <span class="highlight">Dạn dĩ đi</span><br><br>
+      <button onclick="openVerse()">Mở câu Kinh vũ khí</button>
+    `;
+  }
+}
+
+function openVerse() {
+  step3.innerHTML = `
+  ⚔️ CÂU KINH – VŨ KHÍ ⚔️<br><br>
+  “Hãy mạnh mẽ và vững lòng, chớ sợ hãi, chớ kinh khiếp,
+  vì Giê-hô-va Đức Chúa Trời ngươi ở cùng ngươi trong mọi nơi ngươi đi.”<br><br>
+  <strong>Giô-suê 1:9</strong>
+  `;
+}
+</script>
+
+</body>
+</html>
